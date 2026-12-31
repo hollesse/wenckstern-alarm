@@ -1,3 +1,6 @@
 .git
 deploy
 .github
+site
+e2e
+_site

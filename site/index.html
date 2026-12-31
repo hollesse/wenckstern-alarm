@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wenckstern-Alarm: Push, wenn ein gebrauchter Hot Rod zu kaufen ist</title>
+<meta name="description" content="Open-Source-App, die den Gebrauchtmarkt von Wenckstern beobachtet und eine Push-Nachricht schickt, sobald ein Hot Rod zum Kauf bereitsteht.">
+<meta property="og:title" content="Wenckstern-Alarm">
+<meta property="og:description" content="Push aufs Handy, sobald ein gebrauchter Hot Rod zu kaufen ist.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://hollesse.github.io/wenckstern-alarm/">
+<meta property="og:image" content="https://hollesse.github.io/wenckstern-alarm/img/vorschau.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="ds.css">
+</head>
+<body>
+<main class="page page--wide">
+<header class="topbar"><img src="icon.svg" alt=""><strong>Wenckstern-Alarm</strong></header>
+
+<section class="hero">
+  <div>
+    <h1 class="hero__title">Der nächste gebrauchte Hot Rod klingelt bei dir.</h1>
+    <p class="lead">Gebrauchte Wenckstern sind selten und schnell verkauft. Diese App schaut alle 10 Minuten nach und schickt dir einen Push, sobald einer zu kaufen ist.</p>
+    <div class="actions">
+      <a class="btn btn--primary" href="#installieren">Selbst betreiben</a>
+      <a class="btn" href="https://github.com/hollesse/wenckstern-alarm">Quellcode auf GitHub<svg class="icon" aria-hidden="true"><use href="icons.svg#open"/></svg></a>
+    </div>
+  </div>
+  <img class="phone" src="img/angebot.png" width="780" height="1560" alt="Die App zeigt einen roten Hot Rod Roadster als „Zu kaufen“ mit Preis und Knopf zum Angebot">
+</section>
+
+<section class="section">
+  <div class="split">
+    <div>
+      <h2 class="section__title">Still, solange alles verkauft ist</h2>
+      <p class="prose">Verkaufte und reservierte Fahrzeuge erkennt die App an der Markierung im Shop. Gemeldet wird nur, was du wirklich kaufen kannst. Jedes Fahrzeug einmal, und noch einmal, wenn ein verkauftes oder reserviertes wieder frei wird.</p>
+      <p class="prose">Ist der Shop 6 Stunden lang nicht lesbar, sagt die App auch das. So merkst du, wenn sie nichts mehr sieht.</p>
+    </div>
+    <img class="phone" src="img/ruhe.png" width="780" height="1560" loading="lazy" alt="Die App im dunklen Modus: „Gerade nichts zu kaufen“, darunter zwei verkaufte Fahrzeuge">
+  </div>
+</section>
+
+<section class="section" id="installieren">
+  <h2 class="section__title">Auf deinem Server starten</h2>
+  <p class="prose">Du brauchst Docker und eine HTTPS-Adresse, sonst erlauben Browser keine Push-Nachrichten. Lege diese <code>compose.yaml</code> an und trage deine Adresse ein:</p>
+<pre class="code" tabindex="0">services:
+  wenckstern-alarm:
+    image: ghcr.io/hollesse/wenckstern-alarm:main
+    restart: unless-stopped
+    environment:
+      BASE_URL: https://alarm.example.org
+    ports: ["127.0.0.1:8080:8080"]
+    volumes: ["daten:/data"]
+volumes:
+  daten:</pre>
+  <p class="prose">Die App hat keinen Login. Stell sie hinter ein VPN oder einen Proxy mit Anmeldung.</p>
+</section>
+
+<section class="section">
+  <h2 class="section__title">Aufs Handy holen</h2>
+  <ol class="steps">
+    <li>Deine Adresse öffnen, auf dem iPhone in Safari.</li>
+    <li>Teilen, dann „Zum Home-Bildschirm“. Auf Android: „App installieren“.</li>
+    <li>Die App vom Home-Bildschirm starten und „Benachrichtigungen aktivieren“ antippen.</li>
+    <li>Mit „Test-Push“ prüfen, ob Nachrichten ankommen.</li>
+  </ol>
+</section>
+
+<footer class="footer">
+  <p class="hint">Privates Projekt ohne Verbindung zur Wenckstern GmbH. Die Bilder zeigen Beispieldaten und gezeichnete Fahrzeuge.</p>
+  <p class="hint">MIT-Lizenz · <a class="textlink" href="https://github.com/hollesse/wenckstern-alarm">GitHub</a></p>
+</footer>
+</main>
+</body>
+</html>

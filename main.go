@@ -69,10 +69,15 @@ func main() {
 		slog.Error("VAPID-Schlüssel nicht verfügbar", "err", err)
 		os.Exit(1)
 	}
+	baseURL := strings.TrimRight(env("BASE_URL", ""), "/")
+	if !strings.HasPrefix(baseURL, "https://") {
+		slog.Warn("BASE_URL fehlt oder ist keine https-Adresse, manche Push-Dienste lehnen Nachrichten dann ab", "value", baseURL)
+		baseURL = "https://localhost"
+	}
 	httpc := &http.Client{Timeout: 30 * time.Second}
 	app := newApp(
 		&Shop{URL: env("SHOP_URL", "https://www.wenckstern-shop.com/hot-rods/gebrauchtfahrzeuge/"), HTTP: httpc},
-		&Pusher{VAPID: vapid, Subject: strings.TrimRight(env("BASE_URL", "https://wenckstern-alarm.jtoepfer.de"), "/"), HTTP: httpc},
+		&Pusher{VAPID: vapid, Subject: baseURL, HTTP: httpc},
 		state, filepath.Join(dir, "state.json"), interval)
 
 	ctx, stop := signal.NotifyContext(context.Background(), syscall.SIGINT, syscall.SIGTERM)
