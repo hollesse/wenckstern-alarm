@@ -1,0 +1,18 @@
+services:
+  app:
+    image: ghcr.io/hollesse/wenckstern-alarm:main
+    restart: unless-stopped
+    environment:
+      POLL_INTERVAL: ${POLL_INTERVAL:-10m}
+      BASE_URL: https://wenckstern-alarm.jtoepfer.de
+    volumes:
+      - /DATA/AppData/homelab/apps/wenckstern-alarm:/data
+    labels:
+      traefik.enable: "true"
+      traefik.http.routers.wenckstern-alarm.rule: Host(`wenckstern-alarm.jtoepfer.de`)
+      traefik.http.services.wenckstern-alarm.loadbalancer.server.port: "8080"
+    networks: [proxy]
+
+networks:
+  proxy:
+    external: true

@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="/ds.css">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<title>Wenckstern-Alarm</title>
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#b8420f">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Wenckstern">
+</head>
+<body>
+<main class="page">
+<header class="topbar">
+  <img src="/icon.svg" alt="">
+  <div>
+    <h1 class="title">Wenckstern-Alarm</h1>
+    <p class="hint">{{if .LastCheck.IsZero}}Noch nicht geprüft{{else}}Geprüft {{ago .LastCheck}}{{end}} · alle {{.Interval}}</p>
+  </div>
+</header>
+
+{{if .Msg}}<div class="notice" role="status">{{.Msg}}</div>{{end}}
+{{if .LastError}}<div class="notice notice--warn" role="alert"><svg class="icon" aria-hidden="true"><use href="/icons.svg#warn"/></svg><span>{{.LastError}}. Zuletzt gelesen: {{ago .LastOK}}.</span></div>{{end}}
+{{if .PushError}}<div class="notice notice--warn" role="alert"><svg class="icon" aria-hidden="true"><use href="/icons.svg#warn"/></svg><span>{{.PushError}}</span></div>{{end}}
+
+{{range .Free}}
+<article class="offer">
+  {{if .Image}}<img class="offer__image" src="{{.Image}}" alt="" referrerpolicy="no-referrer">{{end}}
+  <div class="offer__body">
+    <span class="badge badge--ok">Zu kaufen</span>
+    <h2 class="offer__name">{{.Name}}</h2>
+    {{if .Price}}<p class="offer__price">{{.Price}}</p>{{end}}
+    {{if .Description}}<p class="hint">{{.Description}}</p>{{end}}
+    <a class="btn btn--primary" href="{{.URL}}" target="_blank" rel="noopener noreferrer">Zum Angebot<svg class="icon" aria-hidden="true"><use href="/icons.svg#open"/></svg></a>
+  </div>
+</article>
+{{else}}
+<section class="card empty">
+  <svg class="icon" aria-hidden="true"><use href="/icons.svg#car"/></svg>
+  <p class="empty__title">{{if .LastOK.IsZero}}Noch keine Daten{{else}}Gerade nichts zu kaufen{{end}}</p>
+  {{if not .LastHit.IsZero}}<p class="hint">Letzter Treffer {{ago .LastHit}}</p>{{end}}
+</section>
+{{end}}
+
+<section class="card push" id="push" data-vapid="{{.VAPIDKey}}" data-state="loading">
+  <span class="push-msg">Prüfe Benachrichtigungen …</span>
+  <button class="btn push-btn" hidden>Benachrichtigungen aktivieren</button>
+  {{if .Devices}}<ul class="devices">
+    {{range .Devices}}<li>{{if .Label}}{{.Label}}{{else}}Gerät{{end}}{{if not .LastOK.IsZero}} · zuletzt zugestellt {{ago .LastOK}}{{end}}</li>{{end}}
+  </ul>{{end}}
+</section>
+
+<div class="actions">
+  <form method="post" action="/check"><button class="btn"><svg class="icon" aria-hidden="true"><use href="/icons.svg#refresh"/></svg>Jetzt prüfen</button></form>
+  <form method="post" action="/test"><button class="btn"><svg class="icon" aria-hidden="true"><use href="/icons.svg#bell"/></svg>Test-Push</button></form>
+  <a class="btn" href="{{.ShopURL}}" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="/icons.svg#open"/></svg>Shop</a>
+</div>
+
+{{if .Rest}}
+<h2 class="heading">Nicht zu haben</h2>
+<section class="card rows">
+  {{range .Rest}}
+  <a class="row" href="{{.URL}}" target="_blank" rel="noopener noreferrer">
+    {{if .Image}}<img class="row__image" src="{{.Image}}" alt="" loading="lazy" referrerpolicy="no-referrer">{{else}}<span class="row__image"></span>{{end}}
+    <span><span class="row__name">{{.Name}}</span><span class="hint">{{.Description}}{{if .Price}}{{if .Description}} · {{end}}{{.Price}}{{end}}</span></span>
+    <span class="badge{{if eq .Status "reserviert"}} badge--warn{{end}}">{{.Status}}</span>
+  </a>
+  {{end}}
+</section>
+{{end}}
+</main>
+<script src="/app.js" defer></script>
+</body>
+</html>
