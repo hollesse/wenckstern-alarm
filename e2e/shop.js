@@ -6,15 +6,15 @@ const nodePath = require('path');
 
 const car = (paint, bg) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450">
 <rect width="800" height="450" fill="${bg}"/><rect y="345" width="800" height="105" fill="#000" opacity=".14"/>
-<path d="M150 335L128 190q-2-22 18-22l238 20q18 50 66 50h58q22-68 92-68 54 0 62 60l10 105z" fill="${paint}"/>
-<path d="M150 335L128 190q-2-22 18-22l22 2 18 165z" fill="#fff" opacity=".85"/>
-<path d="M215 215h130M212 240h130M209 265h130" stroke="#000" stroke-opacity=".3" stroke-width="8" stroke-linecap="round"/>
-<path d="M378 190l44-88" stroke="#2a2622" stroke-width="11" stroke-linecap="round"/>
-<path d="M432 206l36-30" stroke="#2a2622" stroke-width="9" stroke-linecap="round"/><ellipse cx="470" cy="174" rx="8" ry="25" fill="#2a2622" transform="rotate(38 470 174)"/>
-<circle cx="122" cy="222" r="26" fill="#ffd27a" stroke="#2a2622" stroke-width="7"/>
-<g fill="#1f1c18"><circle cx="222" cy="330" r="66"/><circle cx="596" cy="306" r="92"/></g>
-<g fill="#e9e5de"><circle cx="222" cy="330" r="31"/><circle cx="596" cy="306" r="45"/></g>
-<g fill="#1f1c18"><circle cx="222" cy="330" r="10"/><circle cx="596" cy="306" r="14"/></g></svg>`;
+<g transform="translate(-20 -165) scale(1.56)">
+<path d="M412 210V160M438 226V160" stroke="#1f1c18" stroke-width="7"/><path d="M392 150L462 138Q472 137 470 147L468 156Q467 163 459 164L398 170Q388 171 388 161Q388 151 392 150Z" fill="#1f1c18"/>
+<path d="M258 206L284 158" stroke="#1f1c18" stroke-width="9" stroke-linecap="round"/>
+<path d="M114 324H92Q83 324 81 315L63 236Q59 216 80 212L230 184Q240 182 244 192Q251 212 270 212H318Q333 212 337 192Q340 176 356 178Q446 190 478 314Q480 326 468 326H444A60 60 0 0 0 324 326H210A48 48 0 0 0 114 324Z" fill="${paint}"/><path d="M63 236Q59 216 80 212L88 211L108 324H92Q83 324 81 315Z" fill="#c9c2b6"/><path d="M75 226l20 90M84 222l18 94" stroke="#1f1c18" stroke-width="4"/>
+    <path d="M92 232C124 218 164 220 208 208C190 220 184 226 188 232C216 230 250 234 296 226C266 240 252 246 254 252C276 252 296 256 320 256C284 268 246 270 212 268C188 262 128 260 104 286Z" fill="#f0a030"/>
+<circle cx="104" cy="224" r="18" fill="#1f1c18"/><circle cx="100" cy="224" r="10" fill="#ffe2a6"/>
+<g fill="#1f1c18"><circle cx="162" cy="332" r="41"/><circle cx="384" cy="322" r="52"/></g>
+<g fill="#e9e5de"><circle cx="162" cy="332" r="18"/><circle cx="384" cy="322" r="24"/></g>
+<g fill="#1f1c18"><circle cx="162" cy="332" r="7"/><circle cx="384" cy="322" r="10"/></g></g></svg>`;
 
 const images = {
   rot: car('#a8231c', '#e9ddcf'), blau: car('#24507a', '#dbe3e6'),

@@ -1,7 +1,11 @@
 // Anmeldung dieses Geräts für Push-Nachrichten.
 (function () {
-  const box = document.getElementById('push');
-  const key = box.dataset.vapid;
+  const dialog = document.getElementById('push');
+  const bell = document.querySelector('.push-bell');
+  const cta = document.querySelector('.push-cta');
+  const buttons = document.querySelectorAll('.push-btn');
+  const key = dialog.dataset.vapid;
+  let state = 'loading';
   const isIOS = /iPhone|iPad|iPod/.test(navigator.userAgent) ||
     (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
   const standalone = window.matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
@@ -21,14 +25,21 @@
     return Uint8Array.from(raw, (c) => c.charCodeAt(0));
   }
 
-  function render(state, text) {
-    const msg = box.querySelector('.push-msg');
-    const btn = box.querySelector('.push-btn');
-    msg.textContent = text;
-    box.dataset.state = state;
-    btn.hidden = !(state === 'off' || state === 'on');
-    btn.textContent = state === 'on' ? 'Dieses Gerät abmelden' : 'Benachrichtigungen aktivieren';
-    btn.className = 'btn push-btn' + (state === 'off' ? ' btn--primary' : '');
+  // Zustand und Knopf stehen in den Einstellungen und, solange das Gerät
+  // keine Alarme bekommt, auch auf der Startseite.
+  function render(next, text) {
+    state = next;
+    for (const box of document.querySelectorAll('.push-box')) {
+      box.dataset.state = state;
+      box.querySelector('.push-msg').textContent = text;
+    }
+    for (const btn of buttons) {
+      btn.hidden = !(state === 'off' || state === 'on');
+      btn.textContent = state === 'on' ? 'Dieses Gerät abmelden' : 'Benachrichtigungen aktivieren';
+      btn.classList.toggle('btn--primary', state === 'off');
+    }
+    cta.hidden = state === 'on';
+    bell.querySelector('use').setAttribute('href', '/icons.svg#' + (state === 'on' ? 'bell' : 'bell-off'));
   }
 
   async function post(path, body) {
@@ -68,12 +79,11 @@
   }
 
   async function toggle() {
-    const btn = box.querySelector('.push-btn');
-    btn.disabled = true;
+    buttons.forEach((b) => { b.disabled = true; });
     try {
       const reg = await navigator.serviceWorker.ready;
       let sub = await reg.pushManager.getSubscription();
-      if (box.dataset.state === 'on' && sub) {
+      if (state === 'on' && sub) {
         await post('/push/unsubscribe', { endpoint: sub.endpoint });
         await sub.unsubscribe();
       } else {
@@ -87,11 +97,14 @@
     } catch (err) {
       render('error', 'Hat nicht geklappt: ' + err.message);
     } finally {
-      btn.disabled = false;
+      buttons.forEach((b) => { b.disabled = false; });
     }
   }
 
-  box.querySelector('.push-btn').addEventListener('click', toggle);
+  buttons.forEach((b) => b.addEventListener('click', toggle));
+  bell.addEventListener('click', () => dialog.showModal());
+  // Tippen neben das Fenster schließt es.
+  dialog.addEventListener('click', (e) => { if (e.target === dialog) dialog.close(); });
   if ('serviceWorker' in navigator) {
     navigator.serviceWorker.register('/sw.js').catch((e) => render('error', 'Service Worker fehlt: ' + e.message));
   }

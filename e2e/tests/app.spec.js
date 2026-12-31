@@ -36,24 +36,44 @@ test('schont den Shop bei wiederholtem Prüfen', async ({ page }) => {
   await page.goto(apps.leer);
   await page.getByRole('button', { name: 'Jetzt prüfen' }).click();
   await page.getByRole('button', { name: 'Jetzt prüfen' }).click();
-  await expect(page.getByRole('status')).toHaveText('Gerade erst geprüft.');
+  await expect(page.locator('.notice')).toHaveText('Gerade erst geprüft.');
 });
 
 test('Test-Push ohne Gerät sagt, was fehlt', async ({ page }) => {
   await page.goto(apps.leer);
+  await page.getByRole('button', { name: 'Benachrichtigungen einstellen' }).click();
   await page.getByRole('button', { name: 'Test-Push' }).click();
-  await expect(page.getByRole('status')).toContainText('kein Gerät hat Benachrichtigungen aktiviert');
+  await expect(page.locator('.notice')).toContainText('kein Gerät hat Benachrichtigungen aktiviert');
 });
 
-test('Gerät an- und abmelden', async ({ page }) => {
+test('Gerät auf der Startseite anmelden, in den Einstellungen abmelden', async ({ page }) => {
   const calls = await mockPush(page);
   await page.goto(apps.leer);
-  await page.getByRole('button', { name: 'Benachrichtigungen aktivieren' }).click();
-  await expect(page.getByText('Dieses Gerät bekommt Alarme.')).toBeVisible();
+  const cta = page.locator('.push-cta');
+  await cta.getByRole('button', { name: 'Benachrichtigungen aktivieren' }).click();
+  await expect(cta).toBeHidden();
+  await expect(page.getByRole('button', { name: 'Dieses Gerät abmelden' })).toBeHidden();
   expect(calls[0]).toMatchObject({ path: '/push/subscribe', body: { endpoint: 'https://push.example/geraet', keys: { p256dh: 'p', auth: 'a' } } });
+
+  await page.getByRole('button', { name: 'Benachrichtigungen einstellen' }).click();
+  await expect(page.getByRole('dialog')).toContainText('Dieses Gerät bekommt Alarme.');
   await page.getByRole('button', { name: 'Dieses Gerät abmelden' }).click();
-  await expect(page.getByRole('button', { name: 'Benachrichtigungen aktivieren' })).toBeVisible();
+  await expect(cta).toBeVisible();
   expect(calls.some((c) => c.path === '/push/unsubscribe')).toBe(true);
+});
+
+test('Einstellungen öffnen und schließen', async ({ page }) => {
+  await page.goto(apps.leer);
+  const bell = page.getByRole('button', { name: 'Benachrichtigungen einstellen' });
+  const dialog = page.getByRole('dialog');
+  await expect(dialog).toBeHidden();
+  await bell.click();
+  await expect(dialog).toBeVisible();
+  await dialog.getByRole('button', { name: 'Schließen' }).click();
+  await expect(dialog).toBeHidden();
+  await bell.click();
+  await page.mouse.click(5, 5);
+  await expect(dialog).toBeHidden();
 });
 
 test('Service Worker zeigt eine Push-Nachricht an', async ({ page, context }) => {

@@ -3,5 +3,7 @@
   <symbol id="bell" viewBox="0 0 24 24"><path d="M6 16V10.5a6 6 0 0 1 12 0V16l2 2.5H4zM10 21.5h4"/></symbol>
   <symbol id="open" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"/></symbol>
   <symbol id="warn" viewBox="0 0 24 24"><path d="M12 3.5 2.5 20h19zM12 10v4.5M12 17.2v.1"/></symbol>
-  <symbol id="car" viewBox="0 0 24 24"><path d="M4 16H2v-4l7-1.5 2-4h7l1 4 3 1V16h-1M8 16h7"/><circle cx="6" cy="16.5" r="2"/><circle cx="18" cy="16.5" r="3"/></symbol>
+  <symbol id="hotrod" viewBox="50 126 440 256"><path d="M114 324H92Q83 324 81 315L63 236Q59 216 80 212L230 184Q240 182 244 192Q251 212 270 212H318Q333 212 337 192Q340 176 356 178Q446 190 478 314Q480 326 468 326H444A60 60 0 0 0 324 326H210A48 48 0 0 0 114 324Z"/><path d="M392 150L462 138Q472 137 470 147L468 156Q467 163 459 164L398 170Q388 171 388 161Q388 151 392 150Z"/><path d="M412 192V170M438 210V168M258 204L282 160M88 211L108 324M132 240C160 230 186 230 212 222C198 234 198 242 206 246C236 244 262 248 300 242"/><circle cx="108" cy="226" r="14"/><circle cx="162" cy="332" r="38"/><circle cx="162" cy="332" r="14"/><circle cx="384" cy="322" r="49"/><circle cx="384" cy="322" r="19"/></symbol>
+  <symbol id="bell-off" viewBox="0 0 24 24"><path d="M8 5.7A6 6 0 0 1 18 10.5V15M17.5 18.5H4L6 16V10.5q0-1 .3-1.8M10 21.5h4M3 3l18 18"/></symbol>
+  <symbol id="close" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></symbol>
 </svg>

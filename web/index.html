@@ -21,11 +21,19 @@
     <h1 class="title">Wenckstern-Alarm</h1>
     <p class="hint">{{if .LastCheck.IsZero}}Noch nicht geprüft{{else}}Geprüft {{ago .LastCheck}}{{end}} · alle {{.Interval}}</p>
   </div>
+  <button class="iconbtn push-bell" type="button" aria-haspopup="dialog" aria-label="Benachrichtigungen einstellen">
+    <svg class="icon" aria-hidden="true"><use href="/icons.svg#bell-off"/></svg>
+  </button>
 </header>
 
 {{if .Msg}}<div class="notice" role="status">{{.Msg}}</div>{{end}}
 {{if .LastError}}<div class="notice notice--warn" role="alert"><svg class="icon" aria-hidden="true"><use href="/icons.svg#warn"/></svg><span>{{.LastError}}. Zuletzt gelesen: {{ago .LastOK}}.</span></div>{{end}}
 {{if .PushError}}<div class="notice notice--warn" role="alert"><svg class="icon" aria-hidden="true"><use href="/icons.svg#warn"/></svg><span>{{.PushError}}</span></div>{{end}}
+
+<section class="card push push-box push-cta" hidden>
+  <span class="push-msg"></span>
+  <button class="btn push-btn" type="button" hidden></button>
+</section>
 
 {{range .Free}}
 <article class="offer">
@@ -40,23 +48,14 @@
 </article>
 {{else}}
 <section class="card empty">
-  <svg class="icon" aria-hidden="true"><use href="/icons.svg#car"/></svg>
+  <svg class="icon icon--hotrod" aria-hidden="true"><use href="/icons.svg#hotrod"/></svg>
   <p class="empty__title">{{if .LastOK.IsZero}}Noch keine Daten{{else}}Gerade nichts zu kaufen{{end}}</p>
   {{if not .LastHit.IsZero}}<p class="hint">Letzter Treffer {{ago .LastHit}}</p>{{end}}
 </section>
 {{end}}
 
-<section class="card push" id="push" data-vapid="{{.VAPIDKey}}" data-state="loading">
-  <span class="push-msg">Prüfe Benachrichtigungen …</span>
-  <button class="btn push-btn" hidden>Benachrichtigungen aktivieren</button>
-  {{if .Devices}}<ul class="devices">
-    {{range .Devices}}<li>{{if .Label}}{{.Label}}{{else}}Gerät{{end}}{{if not .LastOK.IsZero}} · zuletzt zugestellt {{ago .LastOK}}{{end}}</li>{{end}}
-  </ul>{{end}}
-</section>
-
 <div class="actions">
   <form method="post" action="/check"><button class="btn"><svg class="icon" aria-hidden="true"><use href="/icons.svg#refresh"/></svg>Jetzt prüfen</button></form>
-  <form method="post" action="/test"><button class="btn"><svg class="icon" aria-hidden="true"><use href="/icons.svg#bell"/></svg>Test-Push</button></form>
   <a class="btn" href="{{.ShopURL}}" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="/icons.svg#open"/></svg>Shop</a>
 </div>
 
@@ -73,6 +72,23 @@
 </section>
 {{end}}
 </main>
+
+<dialog class="dialog" id="push" aria-labelledby="push-title" data-vapid="{{.VAPIDKey}}">
+  <div class="dialog__head">
+    <h2 class="dialog__title" id="push-title">Benachrichtigungen</h2>
+    <form method="dialog"><button class="iconbtn" aria-label="Schließen"><svg class="icon" aria-hidden="true"><use href="/icons.svg#close"/></svg></button></form>
+  </div>
+  <div class="push push-box">
+    <span class="push-msg" role="status">Prüfe Benachrichtigungen …</span>
+    <div class="actions">
+      <button class="btn push-btn" type="button" hidden></button>
+    <form method="post" action="/test"><button class="btn"><svg class="icon" aria-hidden="true"><use href="/icons.svg#bell"/></svg>Test-Push</button></form>
+    </div>
+    {{if .Devices}}<ul class="devices">
+      {{range .Devices}}<li>{{if .Label}}{{.Label}}{{else}}Gerät{{end}}{{if not .LastOK.IsZero}} · zuletzt zugestellt {{ago .LastOK}}{{end}}</li>{{end}}
+    </ul>{{end}}
+  </div>
+</dialog>
 <script src="/app.js" defer></script>
 </body>
 </html>

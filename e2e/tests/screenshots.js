@@ -14,7 +14,7 @@ for (const [name, app, scheme] of [['angebot', 'frei', 'light'], ['ruhe', 'leer'
     await page.emulateMedia({ colorScheme: scheme });
     await mockPush(page, { subscribed: true });
     await page.goto(apps[app], { waitUntil: 'networkidle' });
-    await expect(page.getByText('Dieses Gerät bekommt Alarme.')).toBeVisible();
+    await expect(page.locator('.push-bell use')).toHaveAttribute('href', '/icons.svg#bell');
     await page.screenshot({ path: img(name + '.png') });
   });
 }

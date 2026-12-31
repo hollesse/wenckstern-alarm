@@ -57,7 +57,8 @@ Sichere den Datenordner: Geht `vapid.json` verloren, müssen sich alle Geräte n
 
 1. Adresse öffnen, auf dem iPhone (ab iOS 16.4) in Safari.
 2. Teilen → „Zum Home-Bildschirm“, auf Android „App installieren“.
-3. Die App von dort starten, „Benachrichtigungen aktivieren“ antippen, dann „Test-Push“.
+3. Die App von dort starten, „Benachrichtigungen aktivieren“ antippen.
+4. Oben rechts auf die Glocke tippen, dann „Test-Push“. Dort meldest du das Gerät auch wieder ab.
 
 ## Entwickeln
 

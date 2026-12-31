@@ -33,16 +33,23 @@ body { margin: 0; font: 16px/1.45 system-ui, -apple-system, "Segoe UI", sans-ser
 .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 8px 16px; font: inherit; color: var(--fg); background: var(--card); border: 1px solid var(--line); border-radius: 10px; cursor: pointer; text-decoration: none; }
 .btn--primary { background: var(--accent); border-color: var(--accent); color: var(--on-accent); font-weight: 600; }
 .btn:disabled { opacity: .5; }
-.btn:focus-visible, .row:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.btn:focus-visible, .iconbtn:focus-visible, .row:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.iconbtn { display: inline-grid; place-items: center; width: 44px; height: 44px; flex: none; padding: 0; color: var(--fg); background: var(--card); border: 1px solid var(--line); border-radius: 50%; cursor: pointer; }
+.topbar .iconbtn { margin-left: auto; }
+.icon--hotrod { stroke-width: 8; }
 .actions { display: flex; flex-wrap: wrap; gap: 10px; }
 .actions form { display: contents; }
 
 .push { display: grid; gap: 12px; justify-items: start; }
 .push[data-state=off], .push[data-state=ios], .push[data-state=denied], .push[data-state=error] { border-color: var(--warn); }
+.dialog { width: min(440px, calc(100vw - 32px)); margin: 72px auto auto; padding: 16px; color: var(--fg); background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); }
+.dialog::backdrop { background: rgb(0 0 0 / .5); }
+.dialog__head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
+.dialog__title { font-size: 19px; margin: 0; }
 .devices { margin: 0; padding: 0; list-style: none; font-size: 14px; color: var(--muted); }
 
 .empty { text-align: center; padding: 28px 16px; }
-.empty .icon { width: 36px; height: 36px; color: var(--muted); }
+.empty .icon--hotrod { width: 190px; height: 112px; color: var(--muted); }
 .empty__title { font-size: 19px; font-weight: 600; margin: 8px 0 4px; }
 
 .offer { background: var(--card); border: 2px solid var(--ok); border-radius: var(--radius); overflow: hidden; margin-bottom: var(--gap); }
