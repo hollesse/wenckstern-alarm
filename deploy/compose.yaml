@@ -11,6 +11,9 @@ services:
       traefik.enable: "true"
       traefik.http.routers.wenckstern-alarm.rule: Host(`wenckstern-alarm.jtoepfer.de`)
       traefik.http.services.wenckstern-alarm.loadbalancer.server.port: "8080"
+      zimadeploy.dashboard: "true"
+      zimadeploy.dashboard.name: "Wenckstern-Alarm"
+      zimadeploy.dashboard.icon: "/icon-192.png"
     networks: [proxy]
 
 networks:
